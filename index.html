@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FaceMash</title>
+
+  <style>
+    body { margin:0; font-family:"Times New Roman", serif; background:#f4f4f4; text-align:center; }
+    .header { background:#7a0000; color:#fff; padding:16px; font-size:34px; font-weight:bold; }
+    .subtitle { margin-top:18px; font-size:15px; color:#111; }
+    .question { margin:18px 0 6px; font-size:20px; font-weight:bold; }
+
+    #totalVotes { margin:6px 0 12px; font-size:14px; color:#333; }
+
+    .nav { margin: 10px 0 18px; display:flex; justify-content:center; gap:10px; }
+    .navbtn { padding:6px 12px; border:1px solid #000; background:#fff; cursor:pointer; font-family:"Times New Roman", serif; }
+    .navbtn.active { background:#000; color:#fff; }
+    .navbtn.danger { border-color:#7a0000; color:#7a0000; }
+    .navbtn.danger:hover { background:#7a0000; color:#fff; }
+
+    .battle { display:flex; justify-content:center; align-items:center; gap:40px; margin-top: 18px; }
+    .card img { width:220px; height:280px; object-fit:cover; border:2px solid #000; cursor:pointer; background:#fff; }
+    .name { margin-top:6px; font-weight:bold; }
+    .or { font-size:26px; font-weight:bold; }
+
+    #viewRanking { display:none; max-width:720px; margin: 22px auto 0; text-align:left; }
+    #viewBattle { display:block; }
+
+    table { width:100%; border-collapse:collapse; }
+    th, td { border-bottom:1px solid #ddd; padding:8px; text-align:left; font-size:14px; }
+    th { background:#f6f6f6; }
+    .hint { font-size:13px; color:#444; margin: 0 0 12px; }
+  </style>
+</head>
+
+<body>
+  <div class="header">FACEMASH</div>
+  <div class="subtitle">Were we let in for our looks? No. Will we be judged on them? Yes.</div>
+  <div class="question">Who's Hotter? Click to Choose.</div>
+
+  <div id="totalVotes">Total votes: 0</div>
+
+  <div class="nav">
+    <button id="btnBattle" class="navbtn active">Battle</button>
+    <button id="btnRanking" class="navbtn">Ranking</button>
+    <button id="btnReset" class="navbtn danger">Reset</button>
+  </div>
+
+  <div id="viewBattle">
+    <div class="battle">
+      <div class="card">
+        <img id="leftImg" src="characters/char01.png" alt="left">
+        <div class="name" id="leftName">char01</div>
+      </div>
+
+      <div class="or">OR</div>
+
+      <div class="card">
+        <img id="rightImg" src="characters/char02.png" alt="right">
+        <div class="name" id="rightName">char02</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewRanking">
+    <div style="font-size:18px;font-weight:bold; margin:0 0 6px;">Top 10</div>
+    <div class="hint">Shows only characters with at least <b>MIN matches</b> (set in app.js).</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Character</th>
+          <th>Rating</th>
+          <th>Matches</th>
+          <th>Win%</th>
+        </tr>
+      </thead>
+      <tbody id="rankingBody"></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
